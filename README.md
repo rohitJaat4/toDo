@@ -38,10 +38,10 @@ cd taskflow
 
 ---
 
-### Step 2 — Configure the backend
+### Step 2 — Configure the server
 
 ```bash
-cd backend
+cd server
 npm install
 ```
 
@@ -78,12 +78,12 @@ MongoDB connected: ...
 
 ---
 
-### Step 3 — Configure the frontend
+### Step 3 — Configure the client
 
 Open a second terminal:
 
 ```bash
-cd frontend
+cd client
 npm install
 npm start
 ```
@@ -122,42 +122,42 @@ MONGO_URI=mongodb://localhost:27017/taskflow
 ```
 taskflow/
 │
-├── backend/
-│   ├── config/
-│   │   └── db.js                   # Database connection
-│   ├── controllers/
-│   │   ├── authController.js       # Register + Login
-│   │   └── taskController.js       # Task CRUD
-│   ├── middleware/
-│   │   ├── authMiddleware.js       # JWT token guard
-│   │   ├── errorMiddleware.js      # Global error handler
-│   │   └── uploadMiddleware.js     # Multer configuration
-│   ├── models/
+├── server/
+│   ├── core/
+│   │   └── database.js             # Database connection
+│   ├── handlers/
+│   │   ├── auth.js                 # Register + Login logic
+│   │   └── tasks.js                # Task CRUD logic
+│   ├── guards/
+│   │   ├── jwt.js                  # JWT token verification
+│   │   ├── errors.js               # Global error handler
+│   │   └── uploader.js             # Multer file upload config
+│   ├── schemas/
 │   │   ├── User.js                 # User schema
 │   │   └── Task.js                 # Task schema
-│   ├── routes/
-│   │   ├── authRoutes.js           # /api/auth/*
-│   │   └── taskRoutes.js           # /api/tasks/*
-│   ├── uploads/                    # Stored file attachments
+│   ├── api/
+│   │   ├── auth.js                 # /api/auth/* routes
+│   │   └── tasks.js                # /api/tasks/* routes
+│   ├── storage/                    # Stored file attachments
 │   ├── .env.example                # Environment variable template
 │   ├── package.json
-│   └── server.js                   # App entry point
+│   └── app.js                      # App entry point
 │
-├── frontend/
+├── client/
 │   ├── public/
 │   │   └── index.html
 │   ├── src/
-│   │   ├── api/
-│   │   │   └── axios.js            # Axios instance + interceptors
-│   │   ├── components/
-│   │   │   ├── Navbar.js
-│   │   │   ├── TaskCard.js
-│   │   │   └── TaskForm.js
-│   │   ├── pages/
-│   │   │   ├── Login.js
-│   │   │   ├── Register.js
-│   │   │   └── Dashboard.js
-│   │   ├── App.js                  # Routes + PrivateRoute
+│   │   ├── services/
+│   │   │   └── http.js             # Axios instance + interceptors
+│   │   ├── ui/
+│   │   │   ├── Header.js           # Top navigation bar
+│   │   │   ├── TaskItem.js         # Individual task card
+│   │   │   └── NewTask.js          # New task form
+│   │   ├── views/
+│   │   │   ├── SignIn.js           # Login page
+│   │   │   ├── SignUp.js           # Register page
+│   │   │   └── Home.js             # Main dashboard
+│   │   ├── App.js                  # Router + PrivateRoute guard
 │   │   ├── index.js
 │   │   └── index.css
 │   └── package.json
@@ -247,7 +247,7 @@ Tasks are created using `multipart/form-data` to support file attachments.
 **File Uploads**
 - Accepts images (JPEG, PNG, GIF) and PDF files
 - Max file size: 5 MB
-- Files served at `http://localhost:5000/uploads/<filename>`
+- Files served at `http://localhost:5000/storage/<filename>`
 - Replacing a file automatically deletes the old one
 
 ---

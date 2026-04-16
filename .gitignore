@@ -4,12 +4,12 @@ node_modules/
 # Environment variables — never commit these
 .env
 
-# Uploaded files
-backend/uploads/*
-!backend/uploads/.gitkeep
+# Uploaded / stored files
+server/storage/*
+!server/storage/.gitkeep
 
 # Build output
-frontend/build/
+client/build/
 
 # Logs
 *.log
